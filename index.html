@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes R - Plataforma Completa de Gestión de Llamadas IA | Antares Innovate</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-particle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-particle" style="top: 20%; right: 15%; animation-delay: 1s;"></div>
+        <div class="floating-particle" style="top: 60%; left: 5%; animation-delay: 2s;"></div>
+        <div class="floating-particle" style="top: 80%; right: 20%; animation-delay: 3s;"></div>
+        <div class="floating-particle" style="top: 40%; left: 80%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="fas fa-robot text-white"></i>
+            </div>
+            <div>
+                <div class="text-lg font-bold">Agentes R</div>
+                <div class="text-sm text-gray-400">Antares Innovate</div>
+            </div>
+        </div>
+
+        <!-- User Profile in Sidebar -->
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user text-white"></i>
+            </div>
+            <div class="text-center">
+                <div class="font-semibold">Carlos Mendoza</div>
+                <div class="text-sm text-gray-400">Administrador</div>
+                <div class="text-xs text-blue-400 mt-1">Plan Premium</div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <div class="nav-item active" onclick="switchSection('dashboard')">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('database')">
+                <i class="fas fa-database"></i>
+                <span>Base de Datos</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('agents')">
+                <i class="fas fa-user-cog"></i>
+                <span>Agentes</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('history')">
+                <i class="fas fa-history"></i>
+                <span>Historial</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('settings')">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </div>
+        </nav>
+
+        <!-- System Status -->
+        <div class="mt-8 p-4 bg-black bg-opacity-20 rounded-lg">
+            <div class="text-sm font-semibold mb-2">Estado del Sistema</div>
+            <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                <span class="text-xs">Agentes: 3/3 Activos</span>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                <span class="text-xs">Llamadas: 12 en curso</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                <span class="text-xs">CPU: 78% uso</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="content-section active">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Dashboard Principal</h1>
+                <p class="text-gray-400">Resumen completo de actividad y métricas en tiempo real</p>
+            </div>
+
+            <!-- Real-time Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="metric-card">
+                    <div class="metric-value" id="activeCalls">24</div>
+                    <div class="metric-label">Llamadas Activas</div>
+                    <div class="text-xs text-green-400 mt-2">
+                        <i class="fas fa-arrow-up"></i> +15% vs ayer
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="leadsToday">156</div>
+                    <div class="metric-label">Leads Generados Hoy</div>
+                    <div class="text-xs text-green-400 mt-2">
+                        <i class="fas fa-arrow-up"></i> +28% vs ayer
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="conversionRate">18.5%</div>
+                    <div class="metric-label">Tasa de Conversión</div>
+                    <div class="text-xs text-blue-400 mt-2">
+                        <i class="fas fa-chart-line"></i> Promedio semanal
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="estimatedRevenue">$47.2K</div>
+                    <div class="metric-label">Ingresos Estimados</div>
+                    <div class="text-xs text-green-400 mt-2">
+                        <i class="fas fa-dollar-sign"></i> Este mes
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="chart-container">
+                    <h3 class="text-xl font-semibold mb-4">Rendimiento Diario</h3>
+                    <canvas id="dailyChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="text-xl font-semibold mb-4">Humano vs IA</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Status Widgets and Alerts -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Agent Status Widget -->
+                <div class="metric-card">
+                    <h3 class="text-lg font-semibold mb-4">Estado de Agentes</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span>Luis - Tecnología</span>
+                            <span class="status-badge status-active">Activo</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Ana - Ventas</span>
+                            <span class="status-badge status-busy">Ocupado</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Miguel - Soporte</span>
+                            <span class="status-badge status-available">Disponible</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Widget -->
+                <div class="metric-card">
+                    <h3 class="text-lg font-semibold mb-4">Rendimiento</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Llamadas Simultáneas</span>
+                                <span class="text-sm">24/50</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Satisfacción Promedio</span>
+                                <span class="text-sm">4.7/5</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm">Tiempo Respuesta</span>
+                                <span class="text-sm">1.2s</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Panel -->
+                <div class="metric-card">
+                    <h3 class="text-lg font-semibold mb-4">Alertas y Notificaciones</h3>
+                    <div class="space-y-3">
+                        <div class="notification-item">
+                            <div class="notification-icon notification-success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-medium">Alta conversión detectada</div>
+                                <div class="text-gray-400 text-xs">Hace 15 min</div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon notification-warning">
+                                <i class="fas fa-exclamation"></i>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-medium">Agente necesita descanso</div>
+                                <div class="text-gray-400 text-xs">Hace 30 min</div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon notification-info">
+                                <i class="fas fa-info"></i>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-medium">Actualización disponible</div>
+                                <div class="text-gray-400 text-xs">Hace 1 hora</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Summary -->
+            <div class="metric-card">
+                <h3 class="text-xl font-semibold mb-4">Resumen ROI - Este Mes</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-400 mb-2">-68%</div>
+                        <div class="text-gray-400">Ahorro Operativo</div>
+                        <div class="text-sm text-gray-500 mt-1">$28,450 ahorrados</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-400 mb-2">+342%</div>
+                        <div class="text-gray-400">Incremento de Leads</div>
+                        <div class="text-sm text-gray-500 mt-1">2,847 leads nuevos</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-400 mb-2">+156%</div>
+                        <div class="text-gray-400">Productividad</div>
+                        <div class="text-sm text-gray-500 mt-1">24/7 disponibilidad</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Database Section -->
+        <div id="database-section" class="content-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Base de Datos</h1>
+                <p class="text-gray-400">Gestión completa de clientes y prospectos</p>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="mb-8">
+                <div class="drag-zone" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-blue-400 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Arrastra archivos aquí</h3>
+                    <p class="text-gray-400 mb-4">O haz clic para seleccionar archivos CSV, Excel</p>
+                    <button class="btn-primary">
+                        <i class="fas fa-upload"></i>
+                        Seleccionar Archivos
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" accept=".csv,.xlsx,.xls" multiple>
+                </div>
+            </div>
+
+            <!-- Filters and Actions -->
+            <div class="flex flex-wrap gap-4 mb-6">
+                <select class="form-input w-auto">
+                    <option>Todas las industrias</option>
+                    <option>Tecnología</option>
+                    <option>Salud</option>
+                    <option>Finanzas</option>
+                    <option>Educación</option>
+                </select>
+                <select class="form-input w-auto">
+                    <option>Todas las etapas</option>
+                    <option>Nuevo</option>
+                    <option>Contactado</option>
+                    <option>Interesado</option>
+                    <option>Convertido</option>
+                </select>
+                <select class="form-input w-auto">
+                    <option>Todos los agentes</option>
+                    <option>Luis</option>
+                    <option>Ana</option>
+                    <option>Miguel</option>
+                </select>
+                <button class="btn-primary" onclick="openModal('newClientModal')">
+                    <i class="fas fa-plus"></i>
+                    Nuevo Cliente
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-download"></i>
+                    Exportar CSV
+                </button>
+            </div>
+
+            <!-- Database Table -->
+            <div class="data-table">
+                <div class="table-header grid grid-cols-7 gap-4">
+                    <div>Nombre</div>
+                    <div>Empresa</div>
+                    <div>Teléfono</div>
+                    <div>Email</div>
+                    <div>Industria</div>
+                    <div>Estado</div>
+                    <div>Acciones</div>
+                </div>
+                <div id="clientsTableBody">
+                    <div class="table-row grid grid-cols-7 gap-4 items-center">
+                        <div class="font-medium">María González</div>
+                        <div>TechCorp S.A.</div>
+                        <div>+57 301 234 5678</div>
+                        <div class="text-blue-400">maria@techcorp.com</div>
+                        <div>Tecnología</div>
+                        <div><span class="status-badge lead-hot">Caliente</span></div>
+                        <div class="flex gap-2">
+                            <button class="text-blue-400 hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-row grid grid-cols-7 gap-4 items-center">
+                        <div class="font-medium">Carlos Ruiz</div>
+                        <div>Innovate Ltd</div>
+                        <div>+57 312 987 6543</div>
+                        <div class="text-blue-400">carlos@innovate.com</div>
+                        <div>Consultoría</div>
+                        <div><span class="status-badge lead-warm">Tibio</span></div>
+                        <div class="flex gap-2">
+                            <button class="text-blue-400 hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-row grid grid-cols-7 gap-4 items-center">
+                        <div class="font-medium">Ana Morales</div>
+                        <div>Digital Solutions</div>
+                        <div>+57 320 456 7890</div>
+                        <div class="text-blue-400">ana@digital.com</div>
+                        <div>Marketing</div>
+                        <div><span class="status-badge lead-cold">Frío</span></div>
+                        <div class="flex gap-2">
+                            <button class="text-blue-400 hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                            <button class="text-red-400 hover:text-red-300"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-blue-400 mb-2">1,247</div>
+                    <div class="text-gray-400">Total Clientes</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-red-400 mb-2">89</div>
+                    <div class="text-gray-400">Leads Calientes</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-yellow-400 mb-2">234</div>
+                    <div class="text-gray-400">Leads Tibios</div>
+                </div>
+                <div class="metric-card text-center">
+                    <div class="text-2xl font-bold text-blue-400 mb-2">924</div>
+                    <div class="text-gray-400">Leads Fríos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agents Section -->
+        <div id="agents-section" class="content-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Gestión de Agentes</h1>
+                <p class="text-gray-400">Administra y configura tus agentes IA</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-4 mb-8">
+                <button class="btn-primary" onclick="openModal('newAgentModal')">
+                    <i class="fas fa-plus"></i>
+                    Nuevo Agente
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Iniciar Todos
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-pause"></i>
+                    Pausar Todos
+                </button>
+            </div>
+
+            <!-- Agents Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Agent 1 -->
+                <div class="agent-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="agent-avatar">
+                            <i class="fas fa-male text-white"></i>
+                        </div>
+                        <span class="status-badge status-active">Activo</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Luis Martínez</h3>
+                    <p class="text-gray-400 text-sm mb-4">Especialista en Tecnología</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-sm">Llamadas hoy:</span>
+                            <span class="text-blue-400 font-semibold">47</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Conversiones:</span>
+                            <span class="text-green-400 font-semibold">12 (25.5%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Tiempo promedio:</span>
+                            <span class="text-yellow-400 font-semibold">3m 42s</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Satisfacción:</span>
+                            <span class="text-purple-400 font-semibold">4.8/5</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="btn-primary text-sm">
+                            <i class="fas fa-cog"></i>
+                            Configurar
+                        </button>
+                        <button class="btn-secondary text-sm">
+                            <i class="fas fa-pause"></i>
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agent 2 -->
+                <div class="agent-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="agent-avatar">
+                            <i class="fas fa-female text-white"></i>
+                        </div>
+                        <span class="status-badge status-busy">Ocupado</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Ana Rivera</h3>
+                    <p class="text-gray-400 text-sm mb-4">Especialista en Ventas</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-sm">Llamadas hoy:</span>
+                            <span class="text-blue-400 font-semibold">52</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Conversiones:</span>
+                            <span class="text-green-400 font-semibold">18 (34.6%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Tiempo promedio:</span>
+                            <span class="text-yellow-400 font-semibold">4m 15s</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Satisfacción:</span>
+                            <span class="text-purple-400 font-semibold">4.9/5</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="btn-primary text-sm">
+                            <i class="fas fa-cog"></i>
+                            Configurar
+                        </button>
+                        <button class="btn-secondary text-sm">
+                            <i class="fas fa-pause"></i>
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agent 3 -->
+                <div class="agent-card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="agent-avatar">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <span class="status-badge status-available">Disponible</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Miguel Santos</h3>
+                    <p class="text-gray-400 text-sm mb-4">Especialista en Soporte</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between">
+                            <span class="text-sm">Llamadas hoy:</span>
+                            <span class="text-blue-400 font-semibold">31</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Conversiones:</span>
+                            <span class="text-green-400 font-semibold">8 (25.8%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Tiempo promedio:</span>
+                            <span class="text-yellow-400 font-semibold">5m 12s</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Satisfacción:</span>
+                            <span class="text-purple-400 font-semibold">4.7/5</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="btn-primary text-sm">
+                            <i class="fas fa-cog"></i>
+                            Configurar
+                        </button>
+                        <button class="btn-secondary text-sm">
+                            <i class="fas fa-play"></i>
+                            Activar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Performance Chart -->
+            <div class="chart-container mb-8">
+                <h3 class="text-xl font-semibold mb-4">Rendimiento de Agentes - Últimos 7 días</h3>
+                <canvas id="agentPerformanceChart"></canvas>
+            </div>
+
+            <!-- Training and Schedule Management -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Training Section -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Capacitación y Conocimiento</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span>Base de conocimientos actualizada</span>
+                            <span class="text-green-400"><i class="fas fa-check-circle"></i> Al día</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Scripts de conversación</span>
+                            <button class="btn-secondary text-sm">Editar</button>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Actualizaciones pendientes</span>
+                            <span class="text-yellow-400">3 disponibles</span>
+                        </div>
+                        <button class="btn-primary w-full">
+                            <i class="fas fa-brain"></i>
+                            Entrenar Agentes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Schedule Management -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Horarios de Trabajo</h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="form-label">Inicio</label>
+                                <input type="time" class="form-input" value="08:00">
+                            </div>
+                            <div>
+                                <label class="form-label">Fin</label>
+                                <input type="time" class="form-input" value="18:00">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">Días de trabajo</label>
+                            <div class="grid grid-cols-7 gap-2">
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1" checked> L
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1" checked> M
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1" checked> X
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1" checked> J
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1" checked> V
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1"> S
+                                </label>
+                                <label class="flex items-center justify-center p-2 border rounded cursor-pointer">
+                                    <input type="checkbox" class="mr-1"> D
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn-primary w-full">
+                            <i class="fas fa-save"></i>
+                            Guardar Horarios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="history-section" class="content-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Historial de Llamadas</h1>
+                <p class="text-gray-400">Registro completo de todas las interacciones</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-4 mb-6">
+                <input type="date" class="form-input w-auto" placeholder="Fecha inicio">
+                <input type="date" class="form-input w-auto" placeholder="Fecha fin">
+                <select class="form-input w-auto">
+                    <option>Todos los agentes</option>
+                    <option>Luis</option>
+                    <option>Ana</option>
+                    <option>Miguel</option>
+                </select>
+                <select class="form-input w-auto">
+                    <option>Todos los resultados</option>
+                    <option>Convertido</option>
+                    <option>No convertido</option>
+                    <option>Transferido</option>
+                    <option>No contestó</option>
+                </select>
+                <button class="btn-secondary">
+                    <i class="fas fa-search"></i>
+                    Buscar
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-download"></i>
+                    Exportar Reporte
+                </button>
+            </div>
+
+            <!-- Call Logs -->
+            <div class="space-y-4 mb-8">
+                <!-- Call Log 1 -->
+                <div class="call-log">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-semibold">María González - TechCorp S.A.</h4>
+                            <p class="text-sm text-gray-400">+57 301 234 5678 • Agente: Luis</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="status-badge status-active">Convertido</span>
+                            <div class="text-sm text-gray-400 mt-1">Hoy 14:32 • 4m 15s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-3 mb-3">
+                        <div class="text-sm text-gray-300 mb-2">Transcripción:</div>
+                        <p class="text-sm">"Buenos días, soy Luis de TechStore. He visto que está interesada en nuestros equipos de cómputo empresarial..."</p>
+                        <button class="text-blue-400 text-sm mt-2">Ver transcripción completa</button>
+                    </div>
+
+                    <div class="audio-player">
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="waveform"></div>
+                        <span class="text-sm">4:15</span>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm">Satisfacción: <span class="text-green-400">★★★★★ 5.0</span></span>
+                            <span class="text-sm">Sentimiento: <span class="text-green-400">Positivo</span></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-calendar"></i>
+                                Programar Follow-up
+                            </button>
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-notes-medical"></i>
+                                Agregar Nota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Log 2 -->
+                <div class="call-log">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-semibold">Carlos Ruiz - Innovate Ltd</h4>
+                            <p class="text-sm text-gray-400">+57 312 987 6543 • Agente: Ana</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="status-badge lead-warm">Interesado</span>
+                            <div class="text-sm text-gray-400 mt-1">Hoy 13:15 • 6m 42s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-3 mb-3">
+                        <div class="text-sm text-gray-300 mb-2">Transcripción:</div>
+                        <p class="text-sm">"Hola Carlos, soy Ana de Antares Innovate. Quería contactarte porque vi tu perfil en LinkedIn..."</p>
+                        <button class="text-blue-400 text-sm mt-2">Ver transcripción completa</button>
+                    </div>
+
+                    <div class="audio-player">
+                        <button class="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="waveform"></div>
+                        <span class="text-sm">6:42</span>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm">Satisfacción: <span class="text-yellow-400">★★★★☆ 4.2</span></span>
+                            <span class="text-sm">Sentimiento: <span class="text-yellow-400">Neutral</span></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-calendar"></i>
+                                Programar Follow-up
+                            </button>
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-notes-medical"></i>
+                                Agregar Nota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Log 3 -->
+                <div class="call-log">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-semibold">Ana Morales - Digital Solutions</h4>
+                            <p class="text-sm text-gray-400">+57 320 456 7890 • Agente: Miguel</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="status-badge status-offline">No contestó</span>
+                            <div class="text-sm text-gray-400 mt-1">Hoy 12:45 • 0m 30s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-3 mb-3">
+                        <div class="text-sm text-gray-300 mb-2">Nota automática:</div>
+                        <p class="text-sm">Llamada no contestada. Se envió mensaje de voz automático. Reintento programado para mañana a las 10:00 AM.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm">Estado: <span class="text-gray-400">Pendiente</span></span>
+                            <span class="text-sm">Intentos: <span class="text-blue-400">1/3</span></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="btn-primary text-sm">
+                                <i class="fas fa-phone"></i>
+                                Llamar Ahora
+                            </button>
+                            <button class="btn-secondary text-sm">
+                                <i class="fas fa-calendar"></i>
+                                Reprogramar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Statistics -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="chart-container">
+                    <h3 class="text-xl font-semibold mb-4">Tendencias Históricas</h3>
+                    <canvas id="historicalChart"></canvas>
+                </div>
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Estadísticas del Período</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span>Total de llamadas:</span>
+                            <span class="font-semibold text-blue-400">2,847</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Llamadas exitosas:</span>
+                            <span class="font-semibold text-green-400">2,156 (75.7%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Conversiones:</span>
+                            <span class="font-semibold text-green-400">532 (24.7%)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Tiempo promedio:</span>
+                            <span class="font-semibold text-yellow-400">4m 23s</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Satisfacción promedio:</span>
+                            <span class="font-semibold text-purple-400">4.6/5</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Ingresos generados:</span>
+                            <span class="font-semibold text-green-400">$156,240</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings-section" class="content-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Configuración</h1>
+                <p class="text-gray-400">Personaliza tu plataforma y agentes</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- General Settings -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Configuración General</h3>
+                    <div class="space-y-4">
+                        <div class="form-group">
+                            <label class="form-label">Idioma</label>
+                            <select class="form-input">
+                                <option>Español (ES)</option>
+                                <option>English (EN)</option>
+                                <option>Português (PT)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Zona Horaria</label>
+                            <select class="form-input">
+                                <option>UTC-5 (Bogotá)</option>
+                                <option>UTC-3 (Buenos Aires)</option>
+                                <option>UTC-6 (México)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Formato de Fecha</label>
+                            <select class="form-input">
+                                <option>DD/MM/YYYY</option>
+                                <option>MM/DD/YYYY</option>
+                                <option>YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Notificaciones por email</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Notificaciones push</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent Personalization -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Personalización de Agentes</h3>
+                    <div class="space-y-4">
+                        <div class="form-group">
+                            <label class="form-label">Tono de voz predeterminado</label>
+                            <select class="form-input">
+                                <option>Profesional y amigable</option>
+                                <option>Casual y cercano</option>
+                                <option>Formal y corporativo</option>
+                                <option>Entusiasta y enérgico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Velocidad de habla</label>
+                            <input type="range" class="w-full" min="0.5" max="2" step="0.1" value="1">
+                            <div class="flex justify-between text-sm text-gray-400">
+                                <span>Lento</span>
+                                <span>Normal</span>
+                                <span>Rápido</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Saludo personalizado</label>
+                            <textarea class="form-input" rows="3" placeholder="Buenos días, soy [AGENT_NAME] de [COMPANY_NAME]..."></textarea>
+                        </div>
+                        <button class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar Configuración
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Management -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Administración de Usuarios</h3>
+                    <div class="space-y-4">
+                        <button class="btn-primary w-full" onclick="openModal('newUserModal')">
+                            <i class="fas fa-user-plus"></i>
+                            Agregar Usuario
+                        </button>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">Carlos Mendoza</div>
+                                    <div class="text-sm text-gray-400">Administrador</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-blue-400"><i class="fas fa-edit"></i></button>
+                                    <button class="text-red-400"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">Laura Vega</div>
+                                    <div class="text-sm text-gray-400">Supervisor</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-blue-400"><i class="fas fa-edit"></i></button>
+                                    <button class="text-red-400"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                                <div>
+                                    <div class="font-semibold">Roberto Silva</div>
+                                    <div class="text-sm text-gray-400">Operador</div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-blue-400"><i class="fas fa-edit"></i></button>
+                                    <button class="text-red-400"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plan Configuration -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Plan y Facturación</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-4">
+                            <div class="font-semibold text-lg">Plan Premium</div>
+                            <div class="text-sm text-blue-100">Agentes ilimitados • Soporte 24/7</div>
+                            <div class="text-2xl font-bold mt-2">$299/mes</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-400">Ilimitados</div>
+                                <div class="text-sm text-gray-400">Agentes activos</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-blue-400">15,847</div>
+                                <div class="text-sm text-gray-400">Minutos usados</div>
+                            </div>
+                        </div>
+                        <button class="btn-secondary w-full">
+                            <i class="fas fa-credit-card"></i>
+                            Cambiar Plan
+                        </button>
+                        <button class="btn-secondary w-full">
+                            <i class="fas fa-download"></i>
+                            Descargar Factura
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Parameters -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Parámetros del Sistema</h3>
+                    <div class="space-y-4">
+                        <div class="form-group">
+                            <label class="form-label">Calidad de audio</label>
+                            <select class="form-input">
+                                <option>Alta (320 kbps)</option>
+                                <option>Media (128 kbps)</option>
+                                <option>Baja (64 kbps)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tiempo de espera (segundos)</label>
+                            <input type="number" class="form-input" value="30" min="10" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Reintentos automáticos</label>
+                            <input type="number" class="form-input" value="3" min="0" max="10">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Respaldo automático</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span>Modo debug</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integrations -->
+                <div class="config-section">
+                    <h3 class="text-xl font-semibold mb-4">Integraciones</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-salesforce text-2xl text-blue-400"></i>
+                                <div>
+                                    <div class="font-semibold">Salesforce CRM</div>
+                                    <div class="text-sm text-gray-400">Conectado</div>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <div class="flex items-center gap-3">
+                                <i class="fab fa-hubspot text-2xl text-orange-400"></i>
+                                <div>
+                                    <div class="font-semibold">HubSpot</div>
+                                    <div class="text-sm text-gray-400">Desconectado</div>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-envelope text-2xl text-red-400"></i>
+                                <div>
+                                    <div class="font-semibold">Gmail</div>
+                                    <div class="text-sm text-gray-400">Conectado</div>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <button class="btn-primary w-full">
+                            <i class="fas fa-plus"></i>
+                            Agregar Integración
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- New Client Modal -->
+    <div id="newClientModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Nuevo Cliente</h2>
+                <button onclick="closeModal('newClientModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Nombre completo</label>
+                        <input type="text" class="form-input" placeholder="Ej: María González">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Empresa</label>
+                        <input type="text" class="form-input" placeholder="Ej: TechCorp S.A.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" class="form-input" placeholder="Ej: +57 301 234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="Ej: maria@techcorp.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Industria</label>
+                        <select class="form-input">
+                            <option>Tecnología</option>
+                            <option>Salud</option>
+                            <option>Finanzas</option>
+                            <option>Educación</option>
+                            <option>Retail</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Presupuesto estimado</label>
+                        <input type="number" class="form-input" placeholder="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notas</label>
+                    <textarea class="form-input" rows="3" placeholder="Información adicional sobre el cliente..."></textarea>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">
+                        <i class="fas fa-save"></i>
+                        Guardar Cliente
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('newClientModal')">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Agent Modal -->
+    <div id="newAgentModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Nuevo Agente</h2>
+                <button onclick="closeModal('newAgentModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Nombre del agente</label>
+                        <input type="text" class="form-input" placeholder="Ej: Sofia Ramírez">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Especialización</label>
+                        <select class="form-input">
+                            <option>Ventas</option>
+                            <option>Soporte técnico</option>
+                            <option>Servicio al cliente</option>
+                            <option>Prospección</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Idioma principal</label>
+                        <select class="form-input">
+                            <option>Español</option>
+                            <option>Inglés</option>
+                            <option>Portugués</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nivel de entrenamiento</label>
+                        <select class="form-input">
+                            <option>Básico</option>
+                            <option>Intermedio</option>
+                            <option>Avanzado</option>
+                            <option>Experto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción y personalidad</label>
+                    <textarea class="form-input" rows="4" placeholder="Describe el carácter y enfoque del agente..."></textarea>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">
+                        <i class="fas fa-robot"></i>
+                        Crear Agente
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('newAgentModal')">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New User Modal -->
+    <div id="newUserModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Nuevo Usuario</h2>
+                <button onclick="closeModal('newUserModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Nombre completo</label>
+                        <input type="text" class="form-input" placeholder="Ej: Roberto Silva">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="Ej: roberto@empresa.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rol</label>
+                        <select class="form-input">
+                            <option>Operador</option>
+                            <option>Supervisor</option>
+                            <option>Administrador</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" class="form-input" placeholder="Ej: +57 301 234 5678">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Permisos especiales</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2"> Acceso a configuración
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2"> Gestión de usuarios
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2"> Exportar reportes
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2"> Modificar agentes
+                        </label>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">
+                        <i class="fas fa-user-plus"></i>
+                        Crear Usuario
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('newUserModal')">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-400"></i>
+            <span id="toastMessage">Acción completada exitosamente</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
